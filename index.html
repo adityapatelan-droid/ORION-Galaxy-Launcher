@@ -26,10 +26,53 @@ body{overflow:hidden;background:#03020b;color:#fff;font-family:Inter,"Segoe UI",
 @keyframes vignettePulse{to{opacity:.65}}
 @keyframes buttonAppear{from{opacity:0;transform:translateY(-12px) scale(.92);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes buttonGlow{0%,100%{box-shadow:0 0 16px #8b5cf633}50%{box-shadow:0 0 28px #8b5cf699}}
-@keyframes launchThrough{0%{transform:scale(1.05);filter:brightness(1)}55%{transform:scale(1.22);filter:brightness(1.7) saturate(1.25)}100%{transform:scale(1.55);filter:brightness(2.2) blur(9px);opacity:0}}
-@keyframes backdropFlash{to{transform:scale(1.35);filter:blur(8px) brightness(2.4);opacity:0}}
-@keyframes readySweep{to{opacity:1;transform:translateX(75%) rotate(8deg)}}
-@keyframes vignetteClose{to{background:radial-gradient(ellipse at center,#fff 0%,#c4b5fd 18%,#10072b 48%,#020108 78%);opacity:1}}
+
+@keyframes launchThrough {
+  0% {
+    transform: scale(1.05);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  55% {
+    transform: scale(1.18);
+    filter: brightness(1.2) saturate(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.35);
+    filter: brightness(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes backdropFlash {
+  to {
+    transform: scale(1.2);
+    filter: brightness(1.15) saturate(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes readySweep {
+  to {
+    opacity: 0.7;
+    transform: translateX(75%) rotate(8deg);
+  }
+}
+
+@keyframes vignetteClose {
+  to {
+    background: radial-gradient(
+      ellipse at center,
+      #c4b5fd 0%,
+      #6d28d9 18%,
+      #10072b 48%,
+      #020108 78%
+    );
+    opacity: 1;
+  }
+}
+{to{background:radial-gradient(ellipse at center,#fff 0%,#c4b5fd 18%,#10072b 48%,#020108 78%);opacity:1}}
 @media(max-aspect-ratio:3/4){.art{width:100%;height:100%;object-fit:contain}.install{font-size:11px;padding:9px 12px}}
 @media(prefers-reduced-motion:reduce){.art,.backdrop,.light-sweep,.star-layer,.vignette,.install{animation-duration:30s!important;transition:none!important}}
 </style></head>
