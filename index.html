@@ -72,15 +72,18 @@ body {
 }
 
 .art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  object-position: center center;
-  transform: none;
-  transform-origin: center center;
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  transform: none !important;
+  animation: none !important;
 }
 
 .light-sweep {
@@ -181,14 +184,7 @@ body {
 /* Galaxy animations */
 
 @keyframes artAwaken {
-  0%, 100% {
-    transform: none;
-    filter: drop-shadow(0 0 24px #7c3aed55) brightness(.98);
-  }
-  50% {
-    transform: none;
-    filter: drop-shadow(0 0 42px #8b5cf688) brightness(1.05);
-  }
+  0%, 100% { transform: none; }
 }
 
 @keyframes backdropDrift {
@@ -390,6 +386,46 @@ html, body {
   height: 100dvh !important;
 }
 
+
+/* FINAL FIX: full-bleed background, complete uncropped logo artwork */
+.stage, .art-frame {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+.art-frame {
+  display: grid !important;
+  place-items: center !important;
+}
+.backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.art {
+  position: relative !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+  animation: none !important;
+}
+.install {
+  display: block;
+  z-index: 30 !important;
+}
+
 </style>
 </head>
 
@@ -456,7 +492,11 @@ html, body {
     window.navigator.standalone === true;
 
   if (isInstalled()) {
-    installButton.style.display = "none";
+    installButton.textContent = "✓ ORION INSTALLED";
+    installButton.setAttribute("aria-label", "ORION is already installed");
+    installButton.addEventListener("click", () => {
+      alert("ORION Galaxy Launcher is already installed.");
+    }, { once: true });
   }
 
   // App installation support.
@@ -468,7 +508,8 @@ html, body {
 
   window.addEventListener("appinstalled", () => {
     deferredInstall = null;
-    installButton.style.display = "none";
+    installButton.textContent = "✓ ORION INSTALLED";
+    installButton.style.display = "block";
   });
 
   installButton.addEventListener("click", async () => {
