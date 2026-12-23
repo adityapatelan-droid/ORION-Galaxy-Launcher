@@ -72,6 +72,8 @@ body {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 0 28px #7c3aed55);
@@ -178,17 +180,13 @@ body {
 /* Galaxy animations */
 
 @keyframes artAwaken {
-  0% {
-    transform: scale(1.015) translate3d(0,0,0);
-    filter: drop-shadow(0 0 22px #7c3aed44) brightness(.96);
+  0%, 100% {
+    transform: none;
+    filter: drop-shadow(0 0 24px #7c3aed55) brightness(.98);
   }
-  45% {
-    transform: scale(1.005) translate3d(0,-.15%,0);
-    filter: drop-shadow(0 0 42px #8b5cf688) brightness(1.04);
-  }
-  100% {
-    transform: scale(1.01) translate3d(0,.1%,0);
-    filter: drop-shadow(0 0 55px #6366f1aa) brightness(1.08);
+  50% {
+    transform: none;
+    filter: drop-shadow(0 0 42px #8b5cf688) brightness(1.05);
   }
 }
 
@@ -254,17 +252,17 @@ body {
 
 @keyframes launchThrough {
   0% {
-    transform: scale(1);
+    transform: none;
     filter: brightness(1);
     opacity: 1;
   }
   60% {
-    transform: scale(1.06);
+    transform: scale(1.025);
     filter: brightness(1.12);
     opacity: 1;
   }
   100% {
-    transform: scale(1.12);
+    transform: scale(1.06);
     filter: brightness(1.2);
     opacity: 0;
   }
@@ -313,25 +311,17 @@ body {
 /* ==========================================
    UNIVERSAL RESPONSIVE FIT
    Phone · Tablet · Laptop · Fullscreen
+   Keep the complete artwork visible.
 ========================================== */
 
-html {
+html, body {
   width: 100%;
-  min-width: 0;
   height: 100%;
+  min-width: 0;
   min-height: 100%;
+  margin: 0;
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
-}
-
-body {
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  min-height: 100%;
-  min-height: 100dvh;
-  overflow: hidden;
-  overscroll-behavior: none;
 }
 
 .stage {
@@ -342,27 +332,34 @@ body {
   height: 100dvh;
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .art-frame {
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
+  /* Extra breathing room protects artwork lettering near the edges. */
   padding:
-    max(env(safe-area-inset-top), 0px)
-    max(env(safe-area-inset-right), 0px)
-    max(env(safe-area-inset-bottom), 0px)
-    max(env(safe-area-inset-left), 0px);
+    max(3vh, env(safe-area-inset-top))
+    max(2vw, env(safe-area-inset-right))
+    max(9vh, env(safe-area-inset-bottom))
+    max(2vw, env(safe-area-inset-left));
+  overflow: hidden;
 }
 
 .art {
+  display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   object-position: center center;
+  transform: none;
   transform-origin: center center;
 }
 
@@ -374,35 +371,41 @@ body {
   z-index: 10;
 }
 
-/* Narrow phones */
-@media (max-width: 480px) {
-  .install {
-    top: max(10px, env(safe-area-inset-top));
-    right: max(10px, env(safe-area-inset-right));
-    padding: 8px 11px;
-    font-size: 10px;
-    letter-spacing: .025em;
-  }
-
+@media (max-width: 600px) {
   .art-frame {
     padding:
-      max(env(safe-area-inset-top), 4px)
-      max(env(safe-area-inset-right), 4px)
-      max(env(safe-area-inset-bottom), 4px)
-      max(env(safe-area-inset-left), 4px);
+      max(4vh, env(safe-area-inset-top))
+      max(3vw, env(safe-area-inset-right))
+      max(10vh, env(safe-area-inset-bottom))
+      max(3vw, env(safe-area-inset-left));
   }
-}
 
-/* Tablets and landscape phones */
-@media (min-width: 481px) and (max-width: 1024px) {
   .install {
-    padding: 10px 14px;
-    font-size: 11px;
+    top: max(9px, env(safe-area-inset-top));
+    right: max(9px, env(safe-area-inset-right));
+    padding: 8px 11px;
+    font-size: 10px;
+    letter-spacing: .02em;
   }
 }
 
-/* Short screens / landscape orientation */
-@media (max-height: 500px) {
+@media (min-width: 601px) and (max-width: 1024px) {
+  .art-frame {
+    padding:
+      max(3vh, env(safe-area-inset-top))
+      3vw
+      max(8vh, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 520px) {
+  .art-frame {
+    padding:
+      max(2vh, env(safe-area-inset-top))
+      2vw
+      max(5vh, env(safe-area-inset-bottom));
+  }
+
   .install {
     top: max(6px, env(safe-area-inset-top));
     right: max(8px, env(safe-area-inset-right));
@@ -411,20 +414,20 @@ body {
   }
 }
 
-/* Respect reduced-motion preference without changing layout */
-@media (prefers-reduced-motion: reduce) {
-  .art {
-    animation: none !important;
-    transform: none !important;
-  }
-}
-
-/* Fullscreen mode */
+/* Fullscreen display sizing */
 .stage:fullscreen,
 .stage:-webkit-full-screen {
   width: 100vw;
   height: 100vh;
   height: 100dvh;
+}
+
+/* Keep motion smooth without moving the artwork outside its frame. */
+@media (prefers-reduced-motion: reduce) {
+  .art, .backdrop, .light-sweep, .star-layer, .vignette, .install {
+    animation-duration: 30s !important;
+    transition: none !important;
+  }
 }
 
 </style>
