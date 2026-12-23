@@ -1,23 +1,166 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080518"><meta name="description" content="ORION is awakening. A universe of intelligence is loading.">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="./icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080518">
+<meta name="description" content="ORION is awakening. A universe of intelligence is loading.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>ORION · Awakening the Galaxy</title>
+
 <style>
-:root{color-scheme:dark;--violet:#a78bfa;--blue:#60a5fa}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
-body{overflow:hidden;background:#03020b;color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
-.stage{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#211044 0%,#09051c 55%,#020108 100%)}
-.backdrop{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(28px) brightness(.42) saturate(1.25);opacity:.8;transform:scale(1.08);animation:backdropDrift 24s ease-in-out infinite alternate}
-.art-frame{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
-.art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 0 28px #7c3aed55);transform:scale(1.015);animation:artAwaken 13s ease-in-out infinite alternate;will-change:transform,filter;}
-/* Moving light, tiny stars and a soft cinematic vignette sit above the unchanged artwork. */
-.light-sweep{position:absolute;inset:-60%;pointer-events:none;opacity:0;background:linear-gradient(112deg,transparent 43%,#c4b5fd0a 47%,#fff2 50%,#93c5fd12 53%,transparent 58%);transform:translateX(-55%) rotate(8deg);animation:lightSweep 9s ease-in-out infinite 1.5s;mix-blend-mode:screen}
-.star-layer{position:absolute;inset:-100%;pointer-events:none;opacity:.3;background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 34% 63%,#c4b5fd 98%,transparent),radial-gradient(2px 2px at 71% 24%,#fff 98%,transparent),radial-gradient(1px 1px at 86% 77%,#93c5fd 98%,transparent),radial-gradient(1px 1px at 54% 42%,#fff 98%,transparent);background-size:320px 280px;animation:starGlide 65s linear infinite}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,#03020b20 78%,#02010875 100%);animation:vignettePulse 7s ease-in-out infinite alternate}
-.install{position:fixed;z-index:5;top:max(14px,env(safe-area-inset-top));right:14px;padding:10px 15px;border:1px solid #c4b5fd88;border-radius:999px;background:#24154dcc;color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;box-shadow:0 0 24px #8b5cf655;cursor:pointer;backdrop-filter:blur(12px);animation:buttonAppear 1.4s .8s both,buttonGlow 3.5s 2.2s ease-in-out infinite}
-.status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:root {
+  color-scheme: dark;
+  --violet: #a78bfa;
+  --blue: #60a5fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #03020b;
+  color: #fff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse at center,
+    #211044 0%,
+    #09051c 55%,
+    #020108 100%
+  );
+}
+
+.backdrop {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  filter: blur(28px) brightness(.42) saturate(1.25);
+  opacity: .8;
+  transform: scale(1.08);
+  animation: backdropDrift 24s ease-in-out infinite alternate;
+}
+
+.art-frame {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 0 28px #7c3aed55);
+  transform: scale(1.015);
+  animation: artAwaken 13s ease-in-out infinite alternate;
+  will-change: transform, filter, opacity;
+}
+
+.light-sweep {
+  position: absolute;
+  inset: -60%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 43%,
+    #c4b5fd0a 47%,
+    #fff2 50%,
+    #93c5fd12 53%,
+    transparent 58%
+  );
+  transform: translateX(-55%) rotate(8deg);
+  animation: lightSweep 9s ease-in-out infinite 1.5s;
+  mix-blend-mode: screen;
+}
+
+.star-layer {
+  position: absolute;
+  inset: -100%;
+  pointer-events: none;
+  opacity: .3;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 34% 63%, #c4b5fd 98%, transparent),
+    radial-gradient(2px 2px at 71% 24%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 86% 77%, #93c5fd 98%, transparent),
+    radial-gradient(1px 1px at 54% 42%, #fff 98%, transparent);
+  background-size: 320px 280px;
+  animation: starGlide 65s linear infinite;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 48%,
+    #03020b20 78%,
+    #02010875 100%
+  );
+  animation: vignettePulse 7s ease-in-out infinite alternate;
+}
+
+.install {
+  position: fixed;
+  z-index: 5;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  padding: 10px 15px;
+  border: 1px solid #c4b5fd88;
+  border-radius: 999px;
+  background: #24154dcc;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .04em;
+  box-shadow: 0 0 24px #8b5cf655;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  animation:
+    buttonAppear 1.4s .8s both,
+    buttonGlow 3.5s 2.2s ease-in-out infinite;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cinematic launch state */
+
 .stage.ready .art {
   animation: launchThrough 1.15s cubic-bezier(.2,.8,.2,1) forwards;
 }
@@ -31,13 +174,83 @@ body{overflow:hidden;background:#03020b;color:#fff;font-family:Inter,"Segoe UI",
 .stage.ready .light-sweep {
   animation: readySweep .85s ease forwards;
 }
-@keyframes artAwaken{0%{transform:scale(1.015) translate3d(0,0,0);filter:drop-shadow(0 0 22px #7c3aed44) brightness(.96)}45%{transform:scale(1.045) translate3d(0,-.35%,0);filter:drop-shadow(0 0 42px #8b5cf688) brightness(1.04)}100%{transform:scale(1.075) translate3d(0,.25%,0);filter:drop-shadow(0 0 55px #6366f1aa) brightness(1.08)}}
-@keyframes backdropDrift{to{transform:scale(1.2) translate3d(-1.5%,1%,0);filter:blur(34px) brightness(.55) saturate(1.45)}}
-@keyframes lightSweep{0%{opacity:0;transform:translateX(-65%) rotate(8deg)}12%{opacity:1}55%{opacity:.65}100%{opacity:0;transform:translateX(65%) rotate(8deg)}}
-@keyframes starGlide{to{transform:translate3d(110px,75px,0) rotate(5deg)}}
-@keyframes vignettePulse{to{opacity:.65}}
-@keyframes buttonAppear{from{opacity:0;transform:translateY(-12px) scale(.92);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes buttonGlow{0%,100%{box-shadow:0 0 16px #8b5cf633}50%{box-shadow:0 0 28px #8b5cf699}}
+
+/* Galaxy animations */
+
+@keyframes artAwaken {
+  0% {
+    transform: scale(1.015) translate3d(0,0,0);
+    filter: drop-shadow(0 0 22px #7c3aed44) brightness(.96);
+  }
+  45% {
+    transform: scale(1.045) translate3d(0,-.35%,0);
+    filter: drop-shadow(0 0 42px #8b5cf688) brightness(1.04);
+  }
+  100% {
+    transform: scale(1.075) translate3d(0,.25%,0);
+    filter: drop-shadow(0 0 55px #6366f1aa) brightness(1.08);
+  }
+}
+
+@keyframes backdropDrift {
+  to {
+    transform: scale(1.2) translate3d(-1.5%,1%,0);
+    filter: blur(34px) brightness(.55) saturate(1.45);
+  }
+}
+
+@keyframes lightSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-65%) rotate(8deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: .65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(65%) rotate(8deg);
+  }
+}
+
+@keyframes starGlide {
+  to {
+    transform: translate3d(110px,75px,0) rotate(5deg);
+  }
+}
+
+@keyframes vignettePulse {
+  to {
+    opacity: .65;
+  }
+}
+
+@keyframes buttonAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(.92);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes buttonGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px #8b5cf633;
+  }
+  50% {
+    box-shadow: 0 0 28px #8b5cf699;
+  }
+}
+
+/* Final galaxy zoom - no white flash */
 
 @keyframes launchThrough {
   0% {
@@ -57,74 +270,272 @@ body{overflow:hidden;background:#03020b;color:#fff;font-family:Inter,"Segoe UI",
   }
 }
 
-@keyframes backdropFlash {
-  to {
-    transform: scale(1.2);
-    filter: brightness(1.15) saturate(1.2);
-    opacity: 0;
-  }
-}
-
 @keyframes readySweep {
-  to {
-    opacity: 0.5;
+  0% {
+    opacity: 0;
+    transform: translateX(-55%) rotate(8deg);
+  }
+  50% {
+    opacity: .5;
+  }
+  100% {
+    opacity: 0;
     transform: translateX(75%) rotate(8deg);
   }
 }
-@keyframes vignetteClose {
-  to {
-    background: radial-gradient(
-      ellipse at center,
-      #c4b5fd 0%,
-      #6d28d9 18%,
-      #10072b 48%,
-      #020108 78%
-    );
-    opacity: 1;
+
+@media (max-aspect-ratio: 3/4) {
+  .art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .install {
+    font-size: 11px;
+    padding: 9px 12px;
   }
 }
-{to{background:radial-gradient(ellipse at center,#fff 0%,#c4b5fd 18%,#10072b 48%,#020108 78%);opacity:1}}
-@media(max-aspect-ratio:3/4){.art{width:100%;height:100%;object-fit:contain}.install{font-size:11px;padding:9px 12px}}
-@media(prefers-reduced-motion:reduce){.art,.backdrop,.light-sweep,.star-layer,.vignette,.install{animation-duration:30s!important;transition:none!important}}
-</style></head>
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .backdrop,
+  .light-sweep,
+  .star-layer,
+  .vignette,
+  .install {
+    animation-duration: 30s !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
 <body>
-<button class="install" id="installButton" type="button">✦ INSTALL ORION</button>
+
+<button class="install" id="installButton" type="button">
+  ✦ INSTALL ORION
+</button>
+
 <main class="stage" id="stage" aria-live="polite">
-<img class="backdrop" src="./awakening-galaxy.webp" alt="" aria-hidden="true">
-<div class="art-frame"><img class="art" src="./awakening-galaxy.webp" alt="ORION — Awakening the Galaxy. The stars are aligning. ORION is coming online."></div>
-<div class="light-sweep" aria-hidden="true"></div><div class="star-layer" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div>
-<div class="status" id="statusLine" role="status">Connecting to the ORION Neural Core...</div>
+
+  <img
+    class="backdrop"
+    src="./awakening-galaxy.webp"
+    alt=""
+    aria-hidden="true"
+  >
+
+  <div class="art-frame">
+    <img
+      class="art"
+      src="./awakening-galaxy.webp"
+      alt="ORION — Awakening the Galaxy. The stars are aligning. ORION is coming online."
+    >
+  </div>
+
+  <div class="light-sweep" aria-hidden="true"></div>
+  <div class="star-layer" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="status" id="statusLine" role="status">
+    Connecting to the ORION Neural Core...
+  </div>
+
 </main>
+
 <script>
 (() => {
- const ORION_URL="https://orion-ai-1-zkc7.onrender.com/";
- const HEALTH_URL="https://orion-ai-1-zkc7.onrender.com/healthz";
- const statusLine=document.getElementById("statusLine");
- const installButton=document.getElementById("installButton");
- let checking=false,attempts=0,deferredInstall=null;
- const isInstalled=()=>window.matchMedia("(display-mode:standalone)").matches||window.navigator.standalone===true;
- if(isInstalled())installButton.style.display="none";
- window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstall=event;installButton.style.display="block";});
- window.addEventListener("appinstalled",()=>{deferredInstall=null;installButton.style.display="none";});
- installButton.addEventListener("click",async()=>{
-  if(deferredInstall){deferredInstall.prompt();const choice=await deferredInstall.userChoice;if(choice&&choice.outcome==="accepted")installButton.style.display="none";deferredInstall=null;return;}
-  alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?"To install ORION, tap Share in Safari, then choose 'Add to Home Screen'.":"Open your browser menu and choose 'Install app' or 'Add to Home screen'.");
- });
- async function checkOrion(){
-  if(checking)return;checking=true;attempts++;
-  statusLine.textContent=attempts<3?"Connecting to the ORION Neural Core...":"The universe is still aligning. ORION is waking up...";
-  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
-  try{
-   const response=await fetch(HEALTH_URL+"?t="+Date.now(),{method:"GET",cache:"no-store",mode:"cors",signal:controller.signal});
-   if(response.ok){const data=await response.json();if(data&&data.status==="awake"&&data.service==="ORION"){
-    document.getElementById("stage").classList.add("ready");statusLine.textContent="ORION is online. Entering your universe...";
-    setTimeout(()=>window.location.replace(ORION_URL),1250);return;
-   }}
-  }catch(error){/* Render may be sleeping or still starting; keep the artwork animated and retry. */}
-  finally{clearTimeout(timeout);checking=false;}
-  setTimeout(checkOrion,3500);
- }
- checkOrion();
- if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(e=>console.warn("Launcher cache unavailable:",e)));
+
+  const ORION_URL =
+    "https://orion-ai-1-zkc7.onrender.com/";
+
+  const HEALTH_URL =
+    "https://orion-ai-1-zkc7.onrender.com/healthz";
+
+  const statusLine =
+    document.getElementById("statusLine");
+
+  const installButton =
+    document.getElementById("installButton");
+
+  // Minimum galaxy awakening duration on every launch.
+  const MINIMUM_AWAKENING_TIME = 8000;
+
+  const launchStartedAt = Date.now();
+
+  let checking = false;
+  let attempts = 0;
+  let deferredInstall = null;
+  let launchScheduled = false;
+
+  const isInstalled = () =>
+    window.matchMedia("(display-mode:standalone)").matches ||
+    window.navigator.standalone === true;
+
+  if (isInstalled()) {
+    installButton.style.display = "none";
+  }
+
+  // App installation support.
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    deferredInstall = event;
+    installButton.style.display = "block";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstall = null;
+    installButton.style.display = "none";
+  });
+
+  installButton.addEventListener("click", async () => {
+
+    if (deferredInstall) {
+      deferredInstall.prompt();
+
+      const choice = await deferredInstall.userChoice;
+
+      if (choice && choice.outcome === "accepted") {
+        installButton.style.display = "none";
+      }
+
+      deferredInstall = null;
+      return;
+    }
+
+    alert(
+      /iphone|ipad|ipod/i.test(navigator.userAgent)
+        ? "To install ORION, tap Share in Safari, then choose Add to Home Screen."
+        : "Open your browser menu and choose Install app or Add to Home screen."
+    );
+
+  });
+
+  // Start the cinematic transition after BOTH conditions are met.
+  function beginLaunch() {
+
+    if (launchScheduled) return;
+
+    launchScheduled = true;
+
+    const elapsed = Date.now() - launchStartedAt;
+
+    const remaining = Math.max(
+      0,
+      MINIMUM_AWAKENING_TIME - elapsed
+    );
+
+    statusLine.textContent =
+      "The stars are aligning. ORION is awakening...";
+
+    setTimeout(() => {
+
+      document.getElementById("stage").classList.add("ready");
+
+      statusLine.textContent =
+        "ORION is online. Entering your universe...";
+
+      setTimeout(() => {
+        window.location.replace(ORION_URL);
+      }, 1250);
+
+    }, remaining);
+
+  }
+
+  // Check whether Render is awake.
+  async function checkOrion() {
+
+    if (checking || launchScheduled) return;
+
+    checking = true;
+    attempts++;
+
+    statusLine.textContent =
+      attempts < 3
+        ? "Connecting to the ORION Neural Core..."
+        : "The universe is still aligning. ORION is waking up...";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+      () => controller.abort(),
+      12000
+    );
+
+    try {
+
+      const response = await fetch(
+        HEALTH_URL + "?t=" + Date.now(),
+        {
+          method: "GET",
+          cache: "no-store",
+          mode: "cors",
+          signal: controller.signal
+        }
+      );
+
+      if (response.ok) {
+
+        const data = await response.json();
+
+        if (
+          data &&
+          data.status === "awake" &&
+          data.service === "ORION"
+        ) {
+
+          beginLaunch();
+          return;
+
+        }
+
+      }
+
+    } catch (error) {
+
+      // Render may be sleeping or starting.
+      // Keep the galaxy animation running.
+
+    } finally {
+
+      clearTimeout(timeout);
+      checking = false;
+
+    }
+
+    // Retry while Render is not ready.
+    if (!launchScheduled) {
+      setTimeout(checkOrion, 3500);
+    }
+
+  }
+
+  // Begin immediately.
+  checkOrion();
+
+  // Offline launcher support.
+  if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+      navigator.serviceWorker.register(
+        "./service-worker.js",
+        { scope: "./" }
+      ).catch(error => {
+        console.warn(
+          "Launcher cache unavailable:",
+          error
+        );
+      });
+
+    });
+
+  }
+
 })();
-</script></body></html>
+</script>
+
+</body>
+</html>
