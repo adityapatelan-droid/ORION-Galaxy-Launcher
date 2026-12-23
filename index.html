@@ -388,12 +388,15 @@ html, body {
 
 
 
-/* ONE AUTHORITATIVE RESPONSIVE LAYOUT */
+
+/* ORION EDGE-TO-EDGE — COMPLETE IMAGE, NO BLURRED SIDES */
 html, body {
   position: fixed !important;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -414,18 +417,13 @@ html, body {
   background: #03020b !important;
 }
 
+/* Remove the duplicate blurred image completely. */
 .backdrop {
-  position: absolute !important;
-  inset: -3% !important;
-  width: 106% !important;
-  height: 106% !important;
-  object-fit: cover !important;
-  object-position: center !important;
-  opacity: 1 !important;
-  filter: blur(32px) brightness(.72) saturate(1.35) !important;
-  transform: none !important;
+  display: none !important;
 }
 
+/* Use the full viewport for the original artwork.
+   "fill" means no crop and no blurred/empty side regions. */
 .art-frame {
   position: absolute !important;
   inset: 0 !important;
@@ -444,15 +442,22 @@ html, body {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  object-fit: contain !important;
+  object-fit: fill !important;
   object-position: center center !important;
   transform: none !important;
   animation: none !important;
+}
+
+/* Keep decorative overlays inside the viewport. */
+.light-sweep, .star-layer, .vignette {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
 }
 
 .install {
@@ -460,6 +465,7 @@ html, body {
   z-index: 50 !important;
   top: max(10px, env(safe-area-inset-top)) !important;
   right: max(10px, env(safe-area-inset-right)) !important;
+  max-width: calc(100vw - 20px) !important;
 }
 
 @media (max-width: 600px) {
