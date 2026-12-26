@@ -1,4 +1,4 @@
-const CACHE_NAME = "orion-galaxy-launcher-v4";
+const CACHE_NAME = "orion-galaxy-launcher-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -10,21 +10,22 @@ const SHELL = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.allSettled(SHELL.map(path => cache.add(path)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys.filter(key => key.startsWith("orion-galaxy-launcher-") && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", event => {
@@ -33,36 +34,47 @@ self.addEventListener("fetch", event => {
 
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // A navigation must show the launcher HTML, never a plain-text/code response.
-  if (request.mode === "navigate") {
+  // Never let a cached text/code response replace the launcher document.
+  if (request.mode === "navigate" || url.pathname.endsWith("/index.html") || url.pathname === "/") {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
       try {
-        const response = await fetch(request);
-        const contentType = response.headers.get("content-type") || "";
+        const response = await fetch(request, { cache: "no-store" });
+        const contentType = (response.headers.get("content-type") || "").toLowerCase();
+
         if (response.ok && contentType.includes("text/html")) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+          cache.put("./index.html", response.clone());
+          cache.put("./", response.clone());
           return response;
         }
+
+        const cached = await cache.match("./index.html") || await cache.match("./");
+        return cached || new Response(
+          "ORION Galaxy Launcher could not load. Please refresh the page.",
+          { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+        );
       } catch (_) {
-        // Use the saved launcher page if the network is unavailable.
+        const cached = await cache.match("./index.html") || await cache.match("./");
+        return cached || new Response(
+          "ORION Galaxy Launcher is unavailable offline. Reconnect and refresh.",
+          { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+        );
       }
-      return (await caches.match("./index.html")) ||
-             (await caches.match("./")) ||
-             Response.error();
     })());
     return;
   }
 
-  event.respondWith(
-    fetch(request).then(response => {
+  // Images and other launcher assets: network first, cached copy as fallback.
+  event.respondWith((async () => {
+    try {
+      const response = await fetch(request);
       if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, response.clone());
       }
       return response;
-    }).catch(() =>
-      caches.match(request).then(cached => cached || Response.error())
-    )
-  );
+    } catch (_) {
+      return (await caches.match(request)) || Response.error();
+    }
+  })());
 });
