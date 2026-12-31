@@ -88,6 +88,13 @@ body{color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
   const ORION_URL = "https://orion-ai-1-zkc7.onrender.com/";
   const HEALTH_URL = "https://orion-ai-1-zkc7.onrender.com/healthz";
   const MINIMUM_AWAKENING_TIME = 8000;
+  // A quick first health response means Render was already awake. A delayed
+  // first response means the Galaxy was covering a cold start, so leave as
+  // soon as Render becomes ready instead of adding another 8-second wait.
+  const ALREADY_AWAKE_RESPONSE_WINDOW = 3000;
+  const LAUNCH_STARTED_AT = performance.now();
+  let FIRST_CHECK_STARTED_AT = null;
+  const EXIT_ANIMATION_TIME = 1150;
   const stage = document.getElementById("stage");
   const statusLine = document.getElementById("statusLine");
   const installButton = document.getElementById("installButton");
@@ -138,14 +145,22 @@ body{color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
     if (launchScheduled) return;
     launchScheduled = true;
 
-    // Keep the complete galaxy animation visible for 8 seconds AFTER
-    // the health endpoint confirms that Render/ORION is awake.
-    statusLine.textContent = "ORION is online. The galaxy is aligning...";
+    // If the first readiness response was quick, Render was already awake:
+    // keep the Galaxy on screen for 8 seconds total from launch. If the first
+    // response was delayed, Render was waking: transition immediately on ready.
+    const elapsed = performance.now() - LAUNCH_STARTED_AT;
+    const firstCheckElapsed = FIRST_CHECK_STARTED_AT === null
+      ? elapsed
+      : performance.now() - FIRST_CHECK_STARTED_AT;
+    const renderWasAlreadyAwake = firstCheckElapsed <= ALREADY_AWAKE_RESPONSE_WINDOW;
+    const waitBeforeExit = renderWasAlreadyAwake
+      ? Math.max(0, MINIMUM_AWAKENING_TIME - elapsed - EXIT_ANIMATION_TIME)
+      : 0;
+    statusLine.textContent = "ORION is online. Entering your universe...";
     setTimeout(() => {
       stage.classList.add("ready");
-      statusLine.textContent = "ORION is online. Entering your universe...";
-      setTimeout(() => window.location.replace(ORION_URL), 1150);
-    }, MINIMUM_AWAKENING_TIME);
+      setTimeout(() => window.location.replace(ORION_URL), EXIT_ANIMATION_TIME);
+    }, waitBeforeExit);
   }
 
   async function checkOrion() {
@@ -155,6 +170,7 @@ body{color:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
     statusLine.textContent = attempts < 3
       ? "Connecting to the ORION Neural Core..."
       : "The universe is still aligning. ORION is waking up...";
+    if (FIRST_CHECK_STARTED_AT === null) FIRST_CHECK_STARTED_AT = performance.now();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
